@@ -1,0 +1,16 @@
+{
+    "/rooms": {
+        "type": "GET",
+        "handler_type": "SQLRequestHandler",
+        "namespaces": ["sql"],
+        "context": "virtual",
+        "access_level": "public"
+    },
+    "/manage_rooms": {
+        "type": "GET",
+        "handler_type": "TemplatingFileRequestHandler",
+        "namespaces": ["admin"],
+        "context": "html",
+        "access_level": "admin"
+    }
+}

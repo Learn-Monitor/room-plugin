@@ -1,4 +1,4 @@
-id: example_plugin
-name: Example Plugin
-description: This is an example plugin
-main: com.example.plugin.ExamplePlugin
+id: room_plugin
+name: Room Plugin
+description: Adds rooms and a range of pages to configure them
+main: de.igslandstuhl.rooms.RoomPlugin

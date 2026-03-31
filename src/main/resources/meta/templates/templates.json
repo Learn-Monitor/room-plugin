@@ -1,0 +1,10 @@
+{
+    "room_info": {
+        "type": "HTMLFileTemplate",
+        "path": "room_info"
+    },
+    "room_selection": {
+        "type": "HTMLFileTemplate",
+        "path": "room_selection"
+    }
+}

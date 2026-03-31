@@ -1,0 +1,11 @@
+[
+    {
+        "type": "STUDENT_TOP",
+        "template": "room_selection"
+    },
+
+    {
+        "type": "TEACHER_INFOS",
+        "template": "room_info"
+    }
+]

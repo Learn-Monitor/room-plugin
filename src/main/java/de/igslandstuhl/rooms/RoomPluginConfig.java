@@ -1,17 +1,17 @@
-package com.example.plugin;
+package de.igslandstuhl.rooms;
 
 import de.igslandstuhl.database.plugins.config.BoolSetting;
 import de.igslandstuhl.database.plugins.config.PluginConfig;
 import de.igslandstuhl.database.plugins.config.PluginSetting;
 
-public class ExamplePluginConfig extends PluginConfig<ExamplePlugin> {
+public class RoomPluginConfig extends PluginConfig<RoomPlugin> {
     private final BoolSetting exampleSetting;
 
-    private ExamplePluginConfig(ExamplePlugin plugin, BoolSetting exampleSetting) {
+    private RoomPluginConfig(RoomPlugin plugin, BoolSetting exampleSetting) {
         super(plugin, new PluginSetting[] {exampleSetting});
         this.exampleSetting = exampleSetting;
     }
-    ExamplePluginConfig(ExamplePlugin plugin) {
+    RoomPluginConfig(RoomPlugin plugin) {
         this(plugin,
             new BoolSetting("example", "Example Setting", "Does nothing", false)
         );
