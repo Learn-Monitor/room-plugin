@@ -2,7 +2,42 @@
 
 DEPS=$(./gradlew -q printRuntimeClasspath)
 
-PLUGIN_JAR=$(find build/libs -name "*.jar" | head -n 1)
+RUN_DIR="build/debug-run"
+KEYSTORE_DIR="$RUN_DIR/keys/web"
+KEYSTORE="$KEYSTORE_DIR/keystore.jks"
+
+mkdir -p "$KEYSTORE_DIR"
+
+# Generate keystore if not exists
+if [ ! -f "$KEYSTORE" ]; then
+    echo "Generating keystore..."
+
+    keytool -genkeypair \
+        -alias testserver \
+        -keyalg RSA \
+        -keysize 2048 \
+        -storetype JKS \
+        -keystore "$KEYSTORE" \
+        -validity 3650 \
+        -storepass changeit \
+        -keypass changeit \
+        -dname "CN=localhost, OU=Development, O=IGS, L=Local, ST=Local, C=DE"
+fi
+
+cat > .vscode/tasks.json <<EOF
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "deployPluginJar",
+            "type": "shell",
+            "command": "./gradlew deployPluginJar",
+            "group": "build",
+            "problemMatcher": []
+        }
+    ]
+}
+EOF
 
 cat > .vscode/launch.json <<EOF
 {
@@ -13,7 +48,9 @@ cat > .vscode/launch.json <<EOF
             "request": "launch",
             "name": "Run test server",
             "mainClass": "de.igslandstuhl.database.Application",
-            "classPaths": ["$DEPS", "$PLUGIN_JAR"]
+            "cwd": "\${workspaceFolder}/$RUN_DIR",
+            "preLaunchTask": "deployPluginJar",
+            "classPaths": ["$DEPS"]
         }
     ]
 }
