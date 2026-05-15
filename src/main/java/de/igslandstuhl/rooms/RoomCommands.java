@@ -3,7 +3,8 @@ package de.igslandstuhl.rooms;
 import java.sql.SQLException;
 import java.util.Arrays;
 
-import de.igslandstuhl.database.api.Room;
+import de.igslandstuhl.rooms.api.Room;
+
 import de.igslandstuhl.database.server.commands.Command;
 import de.igslandstuhl.database.server.commands.CommandDescription;
 import de.igslandstuhl.database.utils.CommonUtils;

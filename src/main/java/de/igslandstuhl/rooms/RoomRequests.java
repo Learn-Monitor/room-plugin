@@ -3,9 +3,11 @@ package de.igslandstuhl.rooms;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import de.igslandstuhl.database.Registry;
 import de.igslandstuhl.database.api.Student;
 import de.igslandstuhl.database.api.SubjectRequest;
 import de.igslandstuhl.database.server.webserver.AccessLevel;
@@ -14,6 +16,7 @@ import de.igslandstuhl.database.server.webserver.handlers.HttpHandler;
 import de.igslandstuhl.database.server.webserver.handlers.PostRequestHandler;
 import de.igslandstuhl.database.server.webserver.requests.PostRequest;
 import de.igslandstuhl.database.server.webserver.responses.PostResponse;
+import de.igslandstuhl.database.utils.CommonUtils;
 import de.igslandstuhl.database.utils.JSONUtils;
 import de.igslandstuhl.rooms.api.Room;
 
@@ -49,7 +52,7 @@ public class RoomRequests {
                     .addProperty("name", student.getFirstName() + " " + student.getLastName())
                     .addProperty("actionRequired", student.isActionRequired())
                     .addProperty("graduationLevel", student.getGraduationLevel())
-                    .addProperty("room", student.getCurrentRoom() != null ? student.getCurrentRoom().getLabel() : "None");
+                    .addProperty("room", Room.getCurrentRoom(student) != null ? Room.getCurrentRoom(student).getLabel() : "None");
                     if (rq.getJson().containsKey("subjectId") && rq.getSubject() != null) {
                         Set<SubjectRequest> subjectRequests = student.getCurrentRequests(rq.getSubject());
                         builder.addProperty("experiment",subjectRequests.stream().anyMatch(r -> r == SubjectRequest.EXPERIMENT))
@@ -60,6 +63,14 @@ public class RoomRequests {
                 }),
                 ContentType.JSON, rq
             );
+        });
+        Registry.sqlRequestHandlerRegistry().register("rooms", (user) -> {
+            try {
+                Room.fetchAllIfNotExists();
+            } catch (SQLException e) {
+                return "Error while trying to access database:\n" + CommonUtils.getStacktrace(e);
+            }
+            return new HashSet<>(Room.getRooms().values()).toString();
         });
     }
 }

@@ -54,6 +54,12 @@ function populateStudentRowWithRoom(e) {
         <td class="student-room">${student.room}</td>
     `;
 }
+function addRoomHeader(table) {
+    const header = document.getElementById(table).querySelector("thead tr");
+    const th = document.createElement("th");
+    th.textContent = "Raum";
+    header.appendChild(th);
+}
 document.addEventListener('populate-partner-row', populateStudentRowWithRoom);
 document.addEventListener('populate-teacher-class-row', populateStudentRowWithRoom);
 document.addEventListener('populate-student-row', populateStudentRowWithRoom);
@@ -61,6 +67,7 @@ document.addEventListener('teacher-dashboard-load', (e) => {
     populateRoomSelect('roomSelect');
     document.getElementById('roomSelect').addEventListener('change', (e) => populateRoomStudentList(e.target.value));
     populateRoomStudentList(document.getElementById('roomSelect').value); // Trigger initial load
+    addRoomHeader("studentTable");
 });
 document.addEventListener('student-dashboard-load', (e) => {
 
