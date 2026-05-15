@@ -50,17 +50,14 @@ tasks.register<Copy>("deployPluginJar") {
     from(tasks.jar)
     into(layout.buildDirectory.dir("debug-run/plugins"))
 }
-tasks.register<JavaExec>("runWithPlugin") {
-    dependsOn("deployPluginJar")
+val runtimeClasspath = configurations.runtimeClasspath
 
-    classpath = configurations.runtimeClasspath.get()
+tasks.register("printRuntimeClasspath") {
+    val classpath = runtimeClasspath.map { it.asPath }
 
-    mainClass.set("de.igslandstuhl.database.Application")
-
-    workingDir = layout.buildDirectory.dir("debug-run").get().asFile
-
-    standardInput = System.`in`
-    systemProperty("jline.terminal", "jansi")
+    doLast {
+        println(classpath.get())
+    }
 }
 /*
 tasks.withType<JavaExec> {
